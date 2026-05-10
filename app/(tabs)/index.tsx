@@ -1,98 +1,154 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import Swiper from "react-native-deck-swiper";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import {
+    SafeAreaView,
+    View,
+    Text,
+    Image,
+} from "react-native";
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+const users = [
+    {
+        id: 1,
+        name: "Priya",
+        age: 22,
+        city: "Delhi",
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+        image:
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+    },
+
+    {
+        id: 2,
+        name: "Anjali",
+        age: 24,
+        city: "Mumbai",
+
+        image:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
+    },
+
+    {
+        id: 3,
+        name: "Sneha",
+        age: 21,
+        city: "Pune",
+
+        image:
+            "https://images.unsplash.com/photo-1517841905240-472988babdf9",
+    },
+];
+
+export default function HomeTab() {
+    return (
+        <SafeAreaView
+            style={{
+                flex: 1,
+                backgroundColor: "#fff",
+            }}
+        >
+            <View
+                style={{
+                    flex: 1,
+                    marginTop: 40,
+                }}
+            >
+                <Swiper
+                    cards={users}
+                    renderCard={(card) => {
+                        if (!card) {
+                            return (
+                                <View>
+                                    <Text
+                                        style={{
+                                            fontSize: 24,
+                                            fontWeight: "bold",
+                                            textAlign: "center",
+                                            marginTop: 100,
+                                        }}
+                                    >
+                                        No More Profiles 😴
+                                    </Text>
+                                </View>
+                            );
+
+                        }
+
+                        return (
+                            <View
+                                style={{
+                                    flex: 1,
+                                    borderRadius: 20,
+                                    backgroundColor: "#fff",
+                                    overflow: "hidden",
+                                    elevation: 5,
+                                    shadowColor: "#000",
+                                    shadowOpacity: 0.1,
+                                    shadowRadius: 10,
+                                }}
+                            >
+                                <Image
+                                    source={{
+                                        uri: card.image,
+                                    }}
+                                    style={{
+                                        width: "100%",
+                                        height: "70%",
+                                    }}
+
+
+                                />
+
+                                <View
+                                    style={{
+                                        padding: 20,
+                                    }}
+                                >
+                                    <Text
+                                        style={{
+                                            fontSize: 24,
+                                            fontWeight: "bold",
+                                        }}
+                                    >
+                                        {card.name}, {card.age}
+                                    </Text>
+
+                                    <Text
+                                        style={{
+                                            fontSize: 18,
+                                            color: "gray",
+                                            marginTop: 5,
+                                        }}
+                                    >
+                                        📍 {card.city}
+                                    </Text>
+                                </View>
+                            </View>
+                        );
+                    }}
+                    stackSize={3}
+                    cardIndex={0}
+                    backgroundColor="white"
+                    infinite={false}
+                    animateCardOpacity
+                    verticalSwipe={false}
+
+
+                    onSwipedLeft={(cardIndex) => {
+                        console.log(
+                            "Disliked:",
+                            users[cardIndex].name
+                        );
+                    }}
+
+                    onSwipedRight={(cardIndex) => {
+                        console.log(
+                            "Liked:",
+                            users[cardIndex].name
+                        );
+                    }}
+                />
+            </View>
+        </SafeAreaView>
+    );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
